@@ -240,6 +240,7 @@ function buildCharts() {
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
+        annotation: { annotations: { dayLine: { type: 'line', xMin: 29, xMax: 29, borderColor: '#FFC72C', borderWidth: 1.5, borderDash: [5, 5] } } },
         tooltip: {
           backgroundColor: '#FFC72C', titleColor: '#18092B', bodyColor: '#18092B',
           padding: 12, cornerRadius: 10, displayColors: false,
@@ -264,7 +265,27 @@ function buildCharts() {
   });
 
   $('journeyDelta').textContent = `−${deltaPct(s)}% IN 30 DAYS`;
+  const slider = $('journeyScrubSlider');
+  if (slider) { slider.value = 29; updateScrub(29); }
   chartsBuilt = true;
+}
+
+function updateScrub(day) {
+  const s = STORES[state.storeId];
+  const d = Math.max(0, Math.min(29, day | 0));
+  const val = s.series[d];
+  $('scrubDayLabel').textContent = 'Day ' + (d + 1);
+  $('scrubErrVal').textContent = val.toFixed(1) + ' / 1,000';
+  $('scrubBarFill').style.width = ((d + 1) / 30 * 100) + '%';
+  if (lineChart) {
+    const an = lineChart.options.plugins.annotation && lineChart.options.plugins.annotation.annotations;
+    if (an && an.dayLine) { an.dayLine.xMin = d; an.dayLine.xMax = d; }
+    lineChart.setActiveElements([{ datasetIndex: 0, index: d }]);
+    if (lineChart.tooltip && lineChart.tooltip.setActiveElements) {
+      lineChart.tooltip.setActiveElements([{ datasetIndex: 0, index: d }], { x: 0, y: 0 });
+    }
+    lineChart.update('none');
+  }
 }
 
 function ensureCharts() { if (!chartsBuilt) buildCharts(); }
@@ -543,6 +564,9 @@ document.addEventListener('DOMContentLoaded', () => {
       renderIncidents();
     });
   });
+
+  const scrub = $('journeyScrubSlider');
+  if (scrub) scrub.addEventListener('input', () => updateScrub(parseInt(scrub.value, 10)));
 
   renderAll();
   initReveals();
