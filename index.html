@@ -327,6 +327,17 @@
               <span class="chip-total chip-dark" id="journeyDelta" data-testid="journey-delta">—</span>
             </div>
             <div class="chart-box chart-box-sm"><canvas id="journey-trend-chart" data-testid="journey-trend-chart" aria-label="Line chart of errors per thousand orders over 30 days" role="img"></canvas></div>
+
+            <div class="journey-scrub" data-testid="journey-scrub">
+              <div class="scrub-head">
+                <span class="scrub-day mono" id="scrubDayLabel">Day 30</span>
+                <span class="scrub-err mono" id="scrubErrVal" data-testid="scrub-err-val">18.0 / 1,000</span>
+              </div>
+              <div class="scrub-bar" id="scrubBar"><span class="scrub-bar-fill" id="scrubBarFill"></span></div>
+              <input type="range" id="journeyScrubSlider" data-testid="journey-scrub-slider" min="0" max="29" step="1" value="29" aria-label="Drag to watch errors fall day by day" />
+              <div class="scrub-ticks mono"><span>D1</span><span>D8</span><span>D15</span><span>D22</span><span>D30</span></div>
+            </div>
+
             <ul class="milestones">
               <li><b class="mono">D1</b>Barcode scan at the bagging station made mandatory</li>
               <li><b class="mono">D10</b>Freshness spot-checks added at the chiller intake</li>
@@ -545,6 +556,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" data-testid="toast"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
   <script defer src="./script.js"></script>
 </body>
