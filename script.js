@@ -2,6 +2,7 @@
    ZEPTO GALTI LEDGER — demo app logic (vanilla JS)
    All data is simulated. Complaints persist in localStorage only.
    ============================================================ */
+/* global Chart, Lenis */
 'use strict';
 
 /* ---------------- simulated store data ---------------- */
