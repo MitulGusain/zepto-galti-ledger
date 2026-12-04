@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zepto Galti Ledger — The Honest Comeback</title>
+  <meta name="description" content="A transparent demo ledger of Zepto store mistakes, fixes and improvement. Every mistake deserves an explanation. Every complaint deserves a fix." />
+  <meta name="theme-color" content="#18092B" />
+  <meta property="og:title" content="Zepto Galti Ledger — The Honest Comeback" />
+  <meta property="og:description" content="We said 10 minutes. We should have said 10 minutes AND THE RIGHT ITEMS. Explore the demo ledger." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- React dev-host anchor (renderless in production/GitHub Pages) -->
+  <div id="root" hidden aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-testid="site-header">
+    <div class="nav-inner container">
+      <a class="brand" href="#top" data-testid="brand-logo" aria-label="Zepto Galti Ledger — home">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="16" fill="#6813A8"/>
+          <path d="M16 33.5 27 44 48 21" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-word">zepto</span>
+          <span class="brand-sub">GALTI&nbsp;LEDGER</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#stores">Stores</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#mistakes">Mistakes</a>
+        <a href="#fixes">Fixes</a>
+        <a href="#journey">Journey</a>
+        <a href="#report">Report</a>
+        <a href="#pakka">Pakka</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="demo-pill" data-testid="demo-mode-badge" title="All data on this site is simulated">
+          <span class="demo-dot" aria-hidden="true"></span>DEMO&nbsp;MODE
+        </span>
+        <button class="btn-reset" id="resetDemo" data-testid="reset-demo-button" type="button" title="Reset the demo to its initial state">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.4 0 4.7 1 6.5 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span>Reset</span>
+        </button>
+        <button class="nav-burger" id="navBurger" data-testid="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#stores">Stores</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#mistakes">Mistakes</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#journey">Journey</a>
+      <a href="#report">Report a Galti</a>
+      <a href="#pakka">Pakka Store</a>
+    </nav>
+    <button class="btn-reset menu-reset" id="resetDemoMenu" type="button" data-testid="reset-demo-button-mobile">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.4 0 4.7 1 6.5 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+      Reset demo
+    </button>
+  </div>
+
+  <main id="main">
+    <!-- ============ 00 · HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-rules" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker" data-reveal><span class="kicker-flash" aria-hidden="true"></span>THE HONEST COMEBACK</p>
+          <h1 class="hero-title" aria-label="Zepto Galti Ledger">
+            <span class="mask"><span class="line line-1">ZEPTO</span></span>
+            <span class="mask"><span class="line line-2">GALTI</span></span>
+            <span class="mask"><span class="line line-3">LEDGER<span class="dot-y">.</span></span></span>
+          </h1>
+          <p class="hero-tagline mask-soft" data-reveal style="--rd:.55s">Every mistake deserves an explanation. Every&nbsp;complaint deserves a&nbsp;fix.</p>
+          <p class="hero-support" data-reveal style="--rd:.65s">Welcome to a more transparent Zepto. Explore how your local store is learning, improving and delivering better experiences.</p>
+          <div class="hero-ctas" data-reveal style="--rd:.75s">
+            <a class="btn btn-primary" href="#stores" data-testid="hero-explore-ledger-btn">
+              Explore Store Ledger
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#report" data-testid="hero-report-galti-btn">
+              Report an Issue
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <ul class="hero-meta" data-reveal style="--rd:.85s">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>No login needed</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2-minute tour</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v8a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>Simulated store data</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" id="heroVisual" data-reveal style="--rd:.4s">
+          <article class="preview-card" id="heroPreviewCard" data-testid="hero-preview-card" aria-label="Live preview of the store ledger">
+            <header class="pc-head">
+              <span class="pc-live"><span class="pc-live-dot" aria-hidden="true"></span>LIVE STORE LEDGER</span>
+              <span class="pc-chip" id="heroPakkaChip" data-testid="hero-pakka-chip">PAKKA&nbsp;STORE</span>
+            </header>
+            <p class="pc-store" id="heroStoreName">Zepto – Delhi NCR, Sector 18</p>
+            <div class="pc-metrics">
+              <div class="pc-metric">
+                <span class="pc-num" id="heroErr">18</span>
+                <span class="pc-lab">errors / 1,000 orders</span>
+              </div>
+              <div class="pc-metric">
+                <span class="pc-num" id="heroResolved">210</span>
+                <span class="pc-lab">galtis fixed</span>
+              </div>
+              <div class="pc-metric pc-trend" id="heroTrend">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                <span id="heroTrendVal">−31%</span>
+                <span class="pc-lab">30 days</span>
+              </div>
+            </div>
+            <svg class="pc-spark" id="heroSpark" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8216D6" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="#8216D6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="heroSparkArea" fill="url(#sparkFill)" d=""></path>
+              <polyline id="heroSparkLine" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+              <circle id="heroSparkDot" r="4.5" fill="#FFC72C" stroke="#18092B" stroke-width="2"></circle>
+            </svg>
+            <a class="pc-cta" href="#dashboard" id="heroCardCta">
+              Open the full scoreboard
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <span class="stamp" id="heroStamp" aria-hidden="true">GALTI&nbsp;ACKNOWLEDGED</span>
+          </article>
+          <figure class="hero-photo" data-parallax="0.12">
+            <img src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxkZWxpdmVyeSUyMGNvdXJpZXIlMjBwYWNrYWdlJTIwYmlrZXxlbnwwfHx8fDE3OTYzNDM3MDF8MA&ixlib=rb-4.1.0&q=85" alt="Delivery rider on a scooter carrying a package at dusk" width="460" height="340" loading="eager" />
+            <figcaption class="mono">10 MIN — AND THE RIGHT ITEMS</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-seq">EVERY MISTAKE DESERVES AN EXPLANATION&nbsp;<i>✦</i>&nbsp;EVERY COMPLAINT DESERVES A FIX&nbsp;<i>✦</i>&nbsp;NOT PERFECT — GETTING BETTER&nbsp;<i>✦</i>&nbsp;ACCOUNTABILITY, IN PUBLIC&nbsp;<i>✦</i>&nbsp;</span>
+        <span class="marquee-seq" aria-hidden="true">EVERY MISTAKE DESERVES AN EXPLANATION&nbsp;<i>✦</i>&nbsp;EVERY COMPLAINT DESERVES A FIX&nbsp;<i>✦</i>&nbsp;NOT PERFECT — GETTING BETTER&nbsp;<i>✦</i>&nbsp;ACCOUNTABILITY, IN PUBLIC&nbsp;<i>✦</i>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto">
+      <div class="container">
+        <p class="eyebrow mono" data-reveal>THE CAMPAIGN</p>
+        <h2 class="manifesto-title" data-reveal>
+          <span class="mask"><span>We said 10 minutes.</span></span>
+          <span class="mask"><span>We should have said <em class="hl" data-reveal style="--rd:.5s">10 minutes AND THE RIGHT&nbsp;ITEMS.</em></span></span>
+        </h2>
+        <p class="positioning" data-reveal style="--rd:.55s">
+          <span class="positioning-quote">“We’re not here to be perfect. We’re here to get better.”</span>
+          <span class="mono positioning-src">— THE HONEST COMEBACK</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 01 · STORES ============ -->
+    <section class="section" id="stores">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono">ENTRY 01 · PICK A STORE</p>
+          <h2>Select your store</h2>
+          <p class="sec-sub">The ledger is public, store by store. Pick one and every number on this page follows it.</p>
+          <p class="demo-note mono" data-reveal>Illustrative demo locations — not verified live Zepto stores.</p>
+        </header>
+        <div class="store-cards" role="radiogroup" aria-label="Choose a demo store" id="storeCards" data-reveal>
+          <button type="button" class="store-card" role="radio" aria-checked="true" data-store="delhi-ncr-sec18" data-testid="store-select-delhi-ncr-sec18">
+            <span class="store-city"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Delhi NCR</span>
+            <span class="store-name">Zepto – Delhi NCR, Sector 18</span>
+            <span class="store-meta" data-store-meta>—</span>
+            <span class="store-chip" data-store-chip>—</span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="store-card" role="radio" aria-checked="false" data-store="bengaluru-indiranagar" data-testid="store-select-bengaluru-indiranagar">
+            <span class="store-city"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bengaluru</span>
+            <span class="store-name">Zepto – Bengaluru, Indiranagar</span>
+            <span class="store-meta" data-store-meta>—</span>
+            <span class="store-chip" data-store-chip>—</span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="store-card" role="radio" aria-checked="false" data-store="mumbai-andheri" data-testid="store-select-mumbai-andheri">
+            <span class="store-city"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Mumbai</span>
+            <span class="store-name">Zepto – Mumbai, Andheri</span>
+            <span class="store-meta" data-store-meta>—</span>
+            <span class="store-chip" data-store-chip>—</span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · DASHBOARD ============ -->
+    <section class="section section-tint" id="dashboard">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono">ENTRY 02 · THE SCOREBOARD</p>
+          <h2>Store performance dashboard</h2>
+          <p class="sec-sub">Six numbers, zero spin. Switch stores and watch every figure move — including the ones you add yourself.</p>
+        </header>
+
+        <div class="stat-grid">
+          <article class="stat" data-reveal data-testid="stat-card-orders">
+            <span class="stat-ic ic-violet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v8a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="stat-label">Total orders processed</span>
+            <span class="stat-value" id="statOrders" data-testid="stat-value-orders">0</span>
+            <span class="stat-sub">last 30 days</span>
+          </article>
+
+          <article class="stat" data-reveal data-testid="stat-card-errors">
+            <span class="stat-ic ic-orange"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <span class="stat-label">Service errors per 1,000 orders</span>
+            <span class="stat-value" id="statErrors" data-testid="stat-value-errors">0</span>
+            <span class="stat-sub" id="subErrors">—</span>
+          </article>
+
+          <article class="stat" data-reveal data-testid="stat-card-reported">
+            <span class="stat-ic ic-amber"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M15 2v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span>
+            <span class="stat-label">Issues reported</span>
+            <span class="stat-value" id="statReported" data-testid="stat-value-reported">0</span>
+            <span class="stat-sub" id="subReported">100% customer-logged</span>
+          </article>
+
+          <article class="stat" data-reveal data-testid="stat-card-resolved">
+            <span class="stat-ic ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="stat-label">Issues successfully resolved</span>
+            <span class="stat-value" id="statResolved" data-testid="stat-value-resolved">0</span>
+            <span class="stat-sub" id="subResolved">—</span>
+          </article>
+
+          <article class="stat" data-reveal data-testid="stat-card-time">
+            <span class="stat-ic ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <span class="stat-label">Average resolution time</span>
+            <span class="stat-value" id="statTime" data-testid="stat-value-time">0</span>
+            <span class="stat-sub">from report to refund / fix</span>
+          </article>
+
+          <article class="stat stat-score" data-reveal data-testid="stat-card-score">
+            <span class="stat-ic ic-yellow"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg></span>
+            <span class="stat-label">Store improvement score</span>
+            <span class="stat-value" id="statScore" data-testid="stat-value-score">0</span>
+            <span class="score-track" aria-hidden="true"><span class="score-fill" id="scoreFill"></span></span>
+            <span class="stat-sub">score out of 100 · updates monthly</span>
+          </article>
+        </div>
+
+        <p class="dash-note mono" data-reveal data-testid="dashboard-disclaimer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M12 16h.01"/></svg>
+          <span>All figures are simulated for demonstration purposes. Now viewing: <b id="dashStoreName">Zepto – Delhi NCR, Sector 18</b></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 03 · WHERE DID WE GO WRONG ============ -->
+    <section class="section" id="mistakes">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono">ENTRY 03 · ROOT CAUSE</p>
+          <h2>Where did we go wrong?</h2>
+          <p class="sec-sub">Every reported galti, sorted by cause — last 30 days at this store.</p>
+        </header>
+        <div class="chart-card" data-reveal>
+          <div class="chart-card-head">
+            <span class="mono chart-title">GALTIS BY CATEGORY</span>
+            <span class="chip-total" id="mistakeTotal" data-testid="mistake-total">—</span>
+          </div>
+          <div class="chart-box"><canvas id="category-breakdown-chart" data-testid="category-breakdown-chart" aria-label="Horizontal bar chart of service issues by category" role="img"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · WHAT DID WE FIX ============ -->
+    <section class="section section-tint" id="fixes">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono">ENTRY 04 · THE RESOLUTION LOG</p>
+          <h2>What did we fix?</h2>
+          <p class="sec-sub">Issue patterns and the corrective action taken — in public. No customer names, no employee identities, ever.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter incidents by status" data-reveal>
+          <button type="button" class="filter is-active" data-filter="all" data-testid="incident-filter-all">All</button>
+          <button type="button" class="filter" data-filter="FIXED" data-testid="incident-filter-fixed">Fixed</button>
+          <button type="button" class="filter" data-filter="UNDER REVIEW" data-testid="incident-filter-under-review">Under review</button>
+          <button type="button" class="filter" data-filter="RECEIVED" data-testid="incident-filter-received">Just received</button>
+        </div>
+
+        <ul class="incident-list" id="incidentList" data-reveal data-testid="incident-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ 05 · 30-DAY JOURNEY ============ -->
+    <section class="section section-dark" id="journey">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono eyebrow-y">ENTRY 05 · THE COMEBACK CURVE</p>
+          <h2>The 30-day improvement journey</h2>
+          <p class="sec-sub sub-dark">Service errors per 1,000 orders, day by day, at the selected store.</p>
+        </header>
+
+        <div class="journey-grid">
+          <div class="chart-card chart-card-dark" data-reveal>
+            <div class="chart-card-head head-dark">
+              <span class="mono chart-title">ERRORS / 1,000 ORDERS</span>
+              <span class="chip-total chip-dark" id="journeyDelta" data-testid="journey-delta">—</span>
+            </div>
+            <div class="chart-box chart-box-sm"><canvas id="journey-trend-chart" data-testid="journey-trend-chart" aria-label="Line chart of errors per thousand orders over 30 days" role="img"></canvas></div>
+            <ul class="milestones">
+              <li><b class="mono">D1</b>Barcode scan at the bagging station made mandatory</li>
+              <li><b class="mono">D10</b>Freshness spot-checks added at the chiller intake</li>
+              <li><b class="mono">D20</b>Fragile items moved to padded, separate compartments</li>
+              <li><b class="mono">D30</b>No ticket closes without the customer’s approval</li>
+            </ul>
+          </div>
+
+          <aside class="journey-quote" data-reveal>
+            <figure class="journey-photo" data-parallax="0.06">
+              <img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxncm9jZXJ5JTIwZGVsaXZlcnklMjBmcmVzaCUyMHByb2R1Y2V8ZW58MHx8fHwxNzk2MzQzNzAxfDA&ixlib=rb-4.1.0&q=85" alt="Fresh apples and bananas packed carefully in a grocery box" width="640" height="420" loading="lazy" />
+            </figure>
+            <blockquote>
+              <p>“We don’t promise zero mistakes. We promise visible&nbsp;improvement.”</p>
+            </blockquote>
+            <p class="mono quote-src">— THE PROMISE BEHIND THE LEDGER</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · REPORT A GALTI ============ -->
+    <section class="section" id="report">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono">ENTRY 06 · YOUR TURN</p>
+          <h2>Report a Galti</h2>
+          <p class="sec-sub">Log a demo complaint and watch the ledger react in real time — the reported counter ticks up and your entry lands in the resolution log.</p>
+          <p class="demo-note mono" data-reveal>Logging against: <b id="reportStoreChip">Zepto – Delhi NCR, Sector 18</b> · switch stores in Entry 01</p>
+        </header>
+
+        <div class="report-grid">
+          <div class="report-main" data-reveal>
+            <form class="report-card" id="galtiReportForm" data-testid="galti-report-form" novalidate>
+              <div class="field">
+                <label for="formCategory">Issue category <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="formCategory" data-testid="form-select-category" required>
+                    <option value="" selected disabled>Choose a category</option>
+                    <option>Missing items</option>
+                    <option>Wrong items delivered</option>
+                    <option>Damaged packaging</option>
+                    <option>Freshness concerns</option>
+                    <option>Delayed deliveries</option>
+                  </select>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <p class="err" id="errCategory" hidden>Please choose a category.</p>
+              </div>
+
+              <div class="field">
+                <label for="formOrder">Order ID <span class="opt">(optional)</span></label>
+                <input type="text" id="formOrder" data-testid="form-input-order-id" placeholder="e.g. ZEP-902814" autocomplete="off" maxlength="24" />
+              </div>
+
+              <div class="field">
+                <label for="formDesc">Describe the issue <span class="req">*</span></label>
+                <textarea id="formDesc" data-testid="form-textarea-description" rows="4" required minlength="20" placeholder="Tell us exactly what happened — what was ordered, what went wrong."></textarea>
+                <p class="err" id="errDesc" hidden>Please describe the issue in at least 20 characters.</p>
+              </div>
+
+              <fieldset class="field">
+                <legend>Preferred resolution <span class="req">*</span></legend>
+                <div class="seg-group" id="segGroup">
+                  <label class="seg">
+                    <input type="radio" name="resolution" value="Refund" id="resRefund" data-testid="resolution-refund" />
+                    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>Refund</span>
+                  </label>
+                  <label class="seg">
+                    <input type="radio" name="resolution" value="Replacement" id="resReplace" data-testid="resolution-replacement" />
+                    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>Replacement</span>
+                  </label>
+                </div>
+                <p class="err" id="errRes" hidden>Pick Refund or Replacement.</p>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary btn-block" id="formSubmit" data-testid="form-submit-button">
+                Submit galti report
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <p class="form-note mono">SIMULATED — NOTHING IS SENT ANYWHERE. PLEASE DON’T ENTER REAL PERSONAL OR PAYMENT DETAILS.</p>
+            </form>
+
+            <div class="confirm-card" id="confirmation" data-testid="submission-confirmation-modal" hidden>
+              <svg class="conf-check" viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="conf-ring" cx="36" cy="36" r="30" fill="none" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/>
+                <path class="conf-tick" d="M23 37.5 32 46l17-19" fill="none" stroke="#6813A8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>Galti logged in the public ledger</h3>
+              <p class="conf-ref mono" id="confRef" data-testid="conf-ref">ZGL-DEL-000000</p>
+              <p class="conf-store" id="confStore">—</p>
+              <div class="conf-chips">
+                <span class="chip" id="confCategory">—</span>
+                <span class="chip" id="confResolution">—</span>
+                <span class="badge badge-received">RECEIVED</span>
+              </div>
+              <p class="conf-msg">Your feedback has been recorded. Every report helps us improve.</p>
+              <p class="conf-note mono">STORED IN THIS BROWSER ONLY — NEVER SENT TO ZEPTO OR SHARED WITH OTHER VISITORS.</p>
+              <div class="conf-actions">
+                <button type="button" class="btn btn-ghost-dark" id="confAgain" data-testid="log-another-btn">Log another galti</button>
+                <a class="btn btn-primary" href="#fixes" id="confView" data-testid="view-in-ledger-btn">View it in the ledger</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="report-side" data-reveal>
+            <div class="side-card">
+              <h3>This session’s ledger</h3>
+              <p class="side-count"><b id="sessionCount" data-testid="session-count">0</b> <span>demo report<span id="sessionPlural">s</span> in this browser</span></p>
+              <ul class="session-list" id="sessionList" data-testid="session-list"></ul>
+              <p class="session-empty" id="sessionEmpty">No galtis reported yet in this browser. Be the first to hold us to it.</p>
+              <p class="side-privacy mono">Browser-local demo persistence. Submissions are not shared across visitors and are not sent to Zepto.</p>
+              <button type="button" class="btn-reset side-reset" id="resetDemoCard" data-testid="reset-demo-card-button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.4 0 4.7 1 6.5 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+                Reset demo
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · PAKKA STORE ============ -->
+    <section class="section section-dark" id="pakka">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow mono eyebrow-y">ENTRY 07 · THE STANDARD</p>
+          <h2>The Pakka Store badge</h2>
+          <p class="sec-sub sub-dark">A premium recognition badge for stores that demonstrate consistent, visible improvement.</p>
+        </header>
+
+        <div class="pakka-grid">
+          <article class="pakka-card" data-reveal data-testid="pakka-store-badge-card">
+            <div class="pakka-seal">
+              <svg viewBox="0 0 200 200" width="190" height="190" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFC72C"/>
+                    <stop offset="1" stop-color="#E5AF1B"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="none" stroke="url(#sealGold)" stroke-width="10" stroke-dasharray="3 7" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="76" fill="#6813A8"/>
+                <circle cx="100" cy="100" r="66" fill="none" stroke="#FFC72C" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+                <path d="M70 103 90 123 132 77" fill="none" stroke="#FFC72C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="100" y="152" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#FFC72C">PAKKA</text>
+              </svg>
+            </div>
+            <p class="pakka-tier mono" id="pakkaTier">GOLD TIER</p>
+            <p class="pakka-status" id="pakkaStatus">Certified for consistent, visible improvement.</p>
+            <p class="pakka-store mono" id="pakkaStore">Zepto – Delhi NCR, Sector 18</p>
+          </article>
+
+          <div class="pakka-stats">
+            <article class="pakka-tile" data-reveal>
+              <svg class="ring" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
+                <circle class="ring-fill" id="pakkaRing" cx="60" cy="60" r="52" fill="none" stroke="#FFC72C" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div>
+                <span class="tile-num" id="pakkaScore" data-testid="pakka-score">0<span class="tile-unit">/100</span></span>
+                <span class="tile-lab">Store improvement score</span>
+              </div>
+            </article>
+            <article class="pakka-tile" data-reveal style="--rd:.1s">
+              <span class="tile-num" id="pakkaRate" data-testid="pakka-rate">0%</span>
+              <div>
+                <span class="tile-lab">Resolution rate</span>
+                <span class="tile-sub" id="pakkaRateSub">—</span>
+              </div>
+            </article>
+            <article class="pakka-tile" data-reveal style="--rd:.2s">
+              <span class="tile-num tile-down" id="pakkaDelta" data-testid="pakka-delta">0%</span>
+              <div>
+                <span class="tile-lab">Improvement over the last 30 days</span>
+                <span class="tile-sub">fewer service errors per 1,000 orders</span>
+              </div>
+            </article>
+            <blockquote class="pakka-quote" data-reveal style="--rd:.3s">
+              “Recognition is earned through consistent improvement, not advertising&nbsp;promises.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-testid="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand brand-footer" href="#top">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="16" fill="#FFC72C"/>
+            <path d="M16 33.5 27 44 48 21" fill="none" stroke="#18092B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-word">zepto</span>
+            <span class="brand-sub">GALTI&nbsp;LEDGER</span>
+          </span>
+        </a>
+        <button type="button" class="btn-reset footer-reset" id="resetDemoFooter" data-testid="reset-demo-button-footer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.4 0 4.7 1 6.5 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+          Reset demo
+        </button>
+      </div>
+      <div class="footer-fine mono">
+        <p>SIMULATION NOTICE — This website is a concept prototype built for a college case-competition presentation: “Zepto Galti Ledger – The Honest Comeback”. All stores, figures and complaints are illustrative and simulated.</p>
+        <p>DATA PRIVACY — Complaints submitted through the demo form are stored only in your browser (localStorage). They are never transmitted to any server, never shared across visitors, and no real personal or payment information is collected.</p>
+        <p>TRADEMARK — Zepto is a trademark of Kiranakart Technologies Pvt. Ltd. This educational showcase is not an official Zepto product or endorsement.</p>
+      </div>
+      <p class="footer-tag">Scan complete? Now hold us to it. <span class="mono">THE HONEST COMEBACK</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-testid="toast"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="./script.js"></script>
+</body>
+</html>
